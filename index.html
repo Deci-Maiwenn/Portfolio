@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Portfolio de Maïwenn Jousset, étudiante en BTS SIO SLAM à Lyon. Réalisations en formation et compétences E5.">
+<title>Maïwenn Jousset · Portfolio BTS SIO SLAM</title>
+<style>
+/* Les variables permettent de changer la palette à un seul endroit. */
+:root{--ink:#302623;--wine:#643247;--paper:#faf7ef;--line:#d6cdc0;--muted:#665e56;--serif:Georgia,'Times New Roman',serif;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.6 system-ui,sans-serif}
+html{scroll-behavior:smooth;scroll-padding-top:6rem}
+.wrap{width:min(1160px,91%);margin:auto}
+a{color:var(--wine);text-underline-offset:.2em}
+a:focus-visible,summary:focus-visible{outline:3px solid #986300;outline-offset:4px}
+.skip{position:absolute;left:1rem;top:-5rem;z-index:5;background:white;padding:.5rem}.skip:focus{top:.4rem}
+header{position:sticky;top:0;background:var(--paper);border-bottom:1px solid var(--line);z-index:4}
+.bar,nav,.actions,.foot{display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap}
+.bar{min-height:66px;justify-content:space-between}
+.brand{font:600 1.15rem var(--serif);text-decoration:none;color:var(--ink)}
+.monogram{border:1px solid var(--wine);border-radius:50%;display:inline-grid;place-items:center;width:34px;height:34px;margin-right:.55rem;color:var(--wine);font:italic 1rem var(--serif)}
+nav a{font-size:.92rem;color:var(--ink);text-decoration:none}nav a:hover{text-decoration:underline}
+section{padding:3.3rem 0}h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.05}h1{font-size:clamp(3.3rem,7.8vw,7.3rem);letter-spacing:-.06em}h2{font-size:clamp(2rem,4vw,3.8rem);letter-spacing:-.045em}h3{font-size:1.8rem;letter-spacing:-.035em}
+.kicker,.stamp,.meta{font:600 .79rem/1.5 ui-monospace,Consolas,monospace;text-transform:uppercase;letter-spacing:.11em}
+.hero{min-height:470px;display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:2rem;padding-block:4.2rem}
+.hero h2{color:var(--wine);margin-bottom:1.2rem}.hero h1 em{color:var(--wine);font-weight:400}
+.lead{max-width:37rem;margin:1.5rem 0;color:var(--muted);font-size:1.14rem}
+.btn{display:inline-block;background:var(--wine);color:#fff;text-decoration:none;padding:.68rem 1.1rem;border-radius:.32rem;font-size:.95rem;font-weight:600}.btn:hover{background:#462234}
+.actions a:not(.btn){font-size:.94rem}
+/* Le carnet et ses marque-pages sont dessinés en CSS pour fonctionner hors ligne. */
+.desk{position:relative;display:grid;place-items:center;min-height:315px;background:radial-gradient(ellipse at 53% 71%,#e0d4c07a,transparent 65%)}
+.book{position:relative;width:min(78%,355px);aspect-ratio:1.28;transform:rotate(-8deg) skewY(1deg);border-radius:5px 12px 12px 5px;background:repeating-linear-gradient(2deg,#683848 0 1px,#653546 1px 3px);border-left:11px solid #482432;box-shadow:2px 3px #ddcfb6,4px 5px #f4e8cf,5px 7px #c3ae91,6px 9px #efe2c7,8px 11px #55313b,7px 21px 24px #43341d38;color:#f9e9c2}
+.book:before{content:"";position:absolute;inset:10px;border:1px solid #c9ab7f99;border-radius:4px}
+.bookface{position:absolute;inset:17% 12%;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start}
+.bookface strong{font:italic clamp(2.4rem,4.7vw,4.4rem)/1 var(--serif);letter-spacing:-.06em}
+.bookface small{font:.72rem ui-monospace,monospace;letter-spacing:.15em}
+.bookmark{position:absolute;right:-21px;top:17%;width:21px;height:32px;background:#ca9ba3;border-radius:0 6px 6px 0}.bookmark:before,.bookmark:after{content:"";position:absolute;left:0;width:100%;height:100%;border-radius:inherit}.bookmark:before{top:41px;background:#97a68d}.bookmark:after{top:82px;background:#d7b977}
+#projets,#competences{border-block-start:1px solid var(--line)}
+.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1.5rem}
+.meta{color:var(--muted)}
+/* Trois colonnes égales sur ordinateur, avec les 16 px d'espacement du TP. */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+.card{background:#fffdfa;border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:0 3px 8px #39270d0a;transition:transform .18s ease,box-shadow .18s ease}
+@media(hover:hover){.card:hover{transform:translateY(-3px);box-shadow:0 6px 14px #39270d14}}
+.art{height:142px;display:grid;place-items:center;overflow:hidden;position:relative;border-bottom:1px solid var(--line);user-select:none}
+.web{background-color:#dbe5d3;background-image:linear-gradient(#64785d19 1px,transparent 1px),linear-gradient(90deg,#64785d19 1px,transparent 1px);background-size:18px 18px}
+.window{width:125px;height:87px;background:#fffcf4;transform:rotate(-6deg);border:1.5px solid #4f644c;border-radius:5px;box-shadow:5px 6px #84987a55;text-align:center;font:italic 2.4rem/1.6 var(--serif);color:#405e46}.window:before{content:'• • •';display:block;text-align:left;background:#b9cbb1;padding:1px 6px;border-bottom:1px solid #65745e;font:12px/1.2 monospace}
+.flight{background:repeating-radial-gradient(ellipse at 0% 100%,transparent 0 23px,#d18b7255 24px,transparent 25px 38px),#f0d7c7}
+.plane{width:108px;height:80px;background:linear-gradient(149deg,#fff9e9 0 44%,#b86b4a 45% 51%,#e4af8b 52%);clip-path:polygon(0 26%,100% 0,58% 100%,40% 62%,26% 76%,28% 50%);transform:rotate(-9deg)}
+.folio{background:repeating-linear-gradient(45deg,transparent 0 8px,#694a5b0d 9px 10px),#e5d6dd}
+.mini{border-radius:3px;border-left:7px solid #583344;background:#77455c;color:#fff4db;box-shadow:3px 3px #fff3da,4px 5px #987487;padding:13px 22px;transform:rotate(8deg);font:italic 2.3rem var(--serif)}
+.body{padding:1.2rem}.body h3{margin:.45rem 0 .65rem}.body p{color:var(--muted)}.body .skill{margin-top:1rem;color:var(--ink);font-size:.91rem}
+details{margin-top:.9rem;border-top:1px solid var(--line);padding-top:.65rem}
+summary{cursor:pointer;font-weight:650;color:var(--wine);padding:.25rem 0}details p,details li{font-size:.94rem}details p{margin:.6rem 0}ul{padding-left:1.2rem}
+.labs{margin:1.3rem 0 0}.labs article+article{margin-top:1rem}.labs h3{font-size:1.35rem}
+.split{display:grid;grid-template-columns:1fr 1.6fr;gap:2rem;border-top:1px solid var(--line)}
+.copy p+p{margin-top:.75rem}.copy a.btn{margin-top:1rem}
+.skills{margin:0;padding:0;list-style:none}.skills li{padding:.52rem 0;border-bottom:1px solid var(--line)}.skills b{color:var(--wine)}
+footer{background:#352831;color:#fbf5eb;padding:1.25rem 0}.foot{justify-content:space-between;font-size:.86rem}.foot a{color:inherit}
+/* La navigation passe sur deux lignes et les cartes sur une colonne à 600 px. */
+@media(max-width:750px){.hero{gap:.5rem}.desk{min-height:225px}.book{width:83%}.body{padding:.85rem}}
+@media(max-width:600px){html{scroll-padding-top:7rem}.bar{gap:.25rem;padding:.5rem 0}.bar nav{width:100%;gap:0;justify-content:space-between}nav a{padding:.25rem 0}.hero,.split,.cards{grid-template-columns:1fr}.hero{padding:2rem 0 1.5rem;gap:.5rem;min-height:0}.desk{min-height:205px}.book{width:190px}.bookface small{font-size:.58rem}.hero h1{font-size:3.5rem}.lead{margin:1rem 0;font-size:1rem}.hero h2{margin-bottom:.8rem}section{padding:2rem 0}.split{gap:1rem}.art{height:125px}.body{padding:1.1rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}}
+</style></head>
+<body><a class="skip" href="#projets">Aller aux réalisations</a>
+<header><div class="wrap bar"><a class="brand" href="#accueil"><span class="monogram" aria-hidden="true">Mj</span> Maïwenn Jousset</a>
+<nav aria-label="Navigation principale"><a href="#accueil">Accueil</a><a href="#apropos">À propos</a><a href="#competences">Compétences</a><a href="#projets">Projets</a></nav></div></header>
+<main class="wrap">
+<section class="hero" id="accueil"><div><h2 class="kicker">Portfolio · BTS SIO SLAM</h2><h1>Maïwenn<br><em>Jousset</em></h1>
+<p class="lead">Étudiante en développement d’applications à Lyon, je transforme ce que j’apprends en cours en outils que l’on peut essayer.</p>
+<div class="actions"><a class="btn" href="#projets">Voir mes réalisations</a><a href="#apropos">Mon parcours</a></div></div>
+<div class="desk" aria-hidden="true"><div class="book"><i class="bookmark"></i><div class="bookface"><small>NEXA · LYON</small><strong>Carnet<br>de projets</strong><small>MAÏWENN JOUSSET</small></div></div></div></section>
+<section id="projets"><div class="section-head"><h2>Réalisations en formation</h2><span class="meta">Première année · 2026–2027</span></div>
+<div class="cards">
+<article class="card"><div class="art web" aria-hidden="true"><span class="window">&lt;/&gt;</span></div><div class="body"><span class="meta">HTML &amp; CSS</span><h3>Ma première page web</h3><p>Structurer le contenu d’une page en HTML, puis organiser son affichage avec une feuille de style.</p><p class="skill"><b>Compétence visée en E5</b><br>Développer la présence en ligne de l’organisation.</p>
+<details><summary>Consulter la fiche</summary><p><b>Période</b> · 15 septembre 2026.</p><p><b>Production</b> · Page HTML et mise en forme CSS. Les fichiers d’origine restent à joindre.</p><p>Le TP introduit la création d’un support web. Le rattachement E5 dépend du contenu et du destinataire de la page réalisée.</p><a href="https://www.reussirmonbtssio.com/tp/html-premiere-page-web">Consigne HTML</a> · <a href="https://www.reussirmonbtssio.com/tp/css-mise-en-forme">Consigne CSS</a></details></div></article>
+<article class="card"><div class="art flight" aria-hidden="true"><span class="plane"></span></div><div class="body"><span class="meta">Projet de startup</span><h3>P’titPilot</h3><p>Du classeur de transmissions à une démo web pour les professionnelles de crèche.</p><p class="skill"><b>Compétence mobilisée en E5</b><br>Travailler en mode projet.</p>
+<details open><summary>Consulter la fiche</summary><p><b>Période</b> · Novembre–décembre 2026. Versions documentées du 02/12/26 au 07/12/26.</p><p>Pour le défi « créer une startup en une semaine », j’ai choisi deux besoins observés en section : consigner la journée d’un enfant et trouver une activité adaptée. J’ai défini le public, cadré l’offre et préparé la présentation du service.</p><p>La démo permet de saisir et de relire les transmissions pour des profils fictifs. Mon brief et mon plan montrent comment j’ai organisé le travail.</p><ul><li><a href="https://ptitpilot.vercel.app">Essayer P’titPilot</a></li><li><a href="https://github.com/Deci-Maiwenn/ptitpilot/blob/main/brief.md">Lire le brief</a> et <a href="https://github.com/Deci-Maiwenn/ptitpilot/blob/main/plan.md">le plan du projet</a></li><li><a href="https://github.com/Deci-Maiwenn/ptitpilot/tree/main/preuves">Voir les preuves de test</a></li><li><a href="https://github.com/Deci-Maiwenn/ptitpilot">Consulter le code source</a></li></ul></details></div></article>
+<article class="card"><div class="art folio" aria-hidden="true"><span class="mini">Mj.</span></div><div class="body"><span class="meta">Portfolio &amp; IA</span><h3>Mon portfolio avec une IA</h3><p>Présenter mon parcours et donner accès aux réalisations de mon BTS depuis une même page.</p><p class="skill"><b>Compétence mobilisée en E5</b><br>Organiser son développement professionnel.</p>
+<details><summary>Consulter la fiche</summary><p><b>Période</b> · Première année. Refonte du 08/12/26.</p><p>Je rassemble mes travaux et les documents associés pour présenter mon identité professionnelle. Cette version reprend le TP « Claude &amp; Artifacts » et a été construite avec l’aide de ChatGPT/Codex.</p><p><b>Production</b> · Le portfolio consulté ici, en HTML et CSS commenté.</p><a href="index.html" download="Portfolio-Maiwenn-Jousset.html">Télécharger le code HTML</a> · <a href="https://www.reussirmonbtssio.com/tp/coder-avec-claude-artifacts">Lire le TP</a></details></div></article>
+</div>
+<details class="labs"><summary>Autres travaux pratiques de première année</summary>
+<article><h3>Prise en main de l’environnement de développement</h3><p>VS Code, terminal et outils du navigateur. Compétence E5 travaillée : organiser son développement professionnel, en mettant en place son environnement d’apprentissage. Captures personnelles à joindre. <a href="https://www.reussirmonbtssio.com/tp/prendre-en-main-ses-outils">Consigne du TP</a></p></article>
+<article><h3>Inventaire JSON avec une IA de vision</h3><p>Découverte de la reconnaissance d’objets et du contrôle des quantités dans une réponse structurée. Compétence visée par le TP : organiser son développement professionnel. L’inventaire et les corrections restent à joindre pour documenter le travail. <a href="https://www.reussirmonbtssio.com/tp/ia-vision-fleurs">Consigne du TP</a></p></article></details></section>
+<section id="apropos" class="split"><h2>À propos</h2><div class="copy"><p>Après six ans en crèche, j’ai rejoint Nexa Digital School à Lyon en BTS SIO, option SLAM. Avec P’titPilot, j’ai pu partir d’un geste que je connaissais bien : noter les transmissions avant le départ des enfants.</p><p>J’aime le tricot et le développement web. Aujourd’hui, je cherche une alternance pour apprendre à concevoir des applications au sein d’une équipe.</p><a class="btn" href="data:text/plain;charset=utf-8,%EF%BB%BFMA%C3%8FWENN%20JOUSSET%0ABTS%20SIO%20SLAM%20%C2%B7%20D%C3%A9veloppement%20web%20et%20applicatif%0ALyon%20%C2%B7%20https%3A%2F%2Fgithub.com%2FDeci-Maiwenn%0A%0AOBJECTIF%0ATrouver%20une%20alternance%20en%20informatique%20pour%20d%C3%A9velopper%20mes%20comp%C3%A9tences%20en%20%C3%A9quipe.%0A%0AFORMATION%0ADepuis%20septembre%202026%20%E2%80%94%20BTS%20SIO%2C%20option%20SLAM%2C%20Nexa%20Digital%20School%20Lyon.%0AFormation%20ant%C3%A9rieure%20%E2%80%94%20Baccalaur%C3%A9at%20ST2S%20et%20CAP%20Accompagnant%20%C3%A9ducatif%20petite%20enfance.%0A%0AEXP%C3%89RIENCE%0ASix%20ans%20en%20cr%C3%A8che%2C%20notamment%20%C3%A0%20la%20Ville%20de%20Lyon%20et%20en%20int%C3%A9rim.%0AAccueil%20des%20enfants%20et%20transmissions%20quotidiennes%20au%20sein%20de%20l%E2%80%99%C3%A9quipe.%0A%0APROJET%20DE%20FORMATION%0AP%E2%80%99titPilot%20%E2%80%94%20Cadrage%2C%20page%20de%20pr%C3%A9sentation%20et%20d%C3%A9monstration%20d%E2%80%99un%20outil%20pour%20les%20%C3%A9quipes%20de%20cr%C3%A8che.%0Ahttps%3A%2F%2Fgithub.com%2FDeci-Maiwenn%2Fptitpilot%0A%0AOUTILS%20ET%20APPRENTISSAGES%0AHTML%2C%20CSS%2C%20JavaScript%2C%20Git%20et%20GitHub%2C%20VS%20Code%2C%20terminal." download="CV-Maiwenn-Jousset.txt">Télécharger mon CV</a></div></section>
+<section id="competences" class="split"><h2>Compétences<br>en cours</h2><ul class="skills"><li><b>HTML</b> · Structurer une page avec des titres, des sections et des liens.</li><li><b>CSS</b> · Adapter une grille à la largeur de l’écran.</li><li><b>Terminal</b> · Se repérer dans les dossiers d’un projet.</li><li><b>Machines virtuelles</b> · Objectif d’apprentissage : créer et configurer une machine de test.</li><li><b>Travailler avec une IA</b> · Formuler une demande précise et vérifier le résultat produit.</li></ul></section>
+</main><footer><div class="wrap foot"><span>Maïwenn Jousset · BTS SIO SLAM</span><a href="https://github.com/Deci-Maiwenn">Mon profil GitHub</a></div></footer>
+</body></html>
